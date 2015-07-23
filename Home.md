@@ -16,7 +16,6 @@ All variables supposed to be read only unless otherwise noted.
   an array that contains current leaderboard. Each array item is an object with `id` and `name` keys.
 * `topTeams` is
   an array represents pie chart of team mode leaderboard.
-  It was not tested for weeks, so I wonder if it still working.
 * `ws` is
   an URI of current connected agar server.
   Example value is `"ws://37.187.163.130:1506"`.
