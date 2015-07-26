@@ -30,6 +30,8 @@ All variables supposed to be read only unless otherwise noted.
   an Firefox specific event listener that binds by original client on `"DOMMouseScroll"`.
   Use case: call `document.removeEventListener()` on it.
 * `defaultSkin` — see «Skin object» section below.
+* `rawViewport` is an object with keys `x`, `y` and `scale`. Means that `allCells` contains all cells that intersects with rectangle `x ± 1024/scale` by X and `y ± 600/scale` by Y.
+* `minScale` is an writeable numeric value. Default value is `1`. Set less than `1` to allow zoom out further.
 
 ## Cell object members
 
@@ -49,9 +51,9 @@ Original field members:
 
 ## Skin object
 
-It is broken now.
-
 Skin is either `null`/`undefined` or an `Image` object.
+
+Make sure to set `image.crossOrigin='anonymous'`.
 
 It may have `big` boolean property.
 
