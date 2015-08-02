@@ -29,14 +29,14 @@ All variables supposed to be read only unless otherwise noted.
 * `dommousescroll` is
   an Firefox specific event listener that binds by original client on `"DOMMouseScroll"`.
   Use case: call `document.removeEventListener()` on it.
-* `defaultSkin` — see «Skin object» section below.
 * `rawViewport` is an object with keys `x`, `y` and `scale`. Means that `allCells` contains all cells that intersects with rectangle `x ± 1024/scale` by X and `y ± 600/scale` by Y.
+* `skinF` — see «skinF» section below.
+* `scale` is read-write numeric value.
 * `minScale` is an writeable numeric value. Default value is `1`. Set less than `1` to allow zoom out further.
 
 ## Cell object members
 
 Field members added by Expose:
-* `skin` — see «Skin object» section below.
 * `isVirus`
   is self-descriptive boolean.
 
@@ -49,12 +49,24 @@ Original field members:
 * `size`
 * And many other. Some of them have readable and persistent among game updates names, some does not.
 
-## Skin object
+## skinF
 
-Skin is either `null`/`undefined` or an `Image` object.
+`agar.skinF` (skin function) is writeable skin function hook.
+If it is not undefined, then it is called on each cell draw with two parameters: `cell`, and `old`.
+If cell have default skin, then `old` is an image object, otherwise `old` is `null`.
 
-Make sure to set `image.crossOrigin='anonymous'`.
+Return value should be either `Image` or `null`.
+Return value may have an `big` boolean property.
 
-It may have `big` boolean property.
+### Example: add kawaii face to viruses
 
-It is write only value.
+![Example screenshot](https://i.imgur.com/Bh3MkhA.png)
+
+    image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.src = 'http://i.imgur.com/V8EOXwT.png';
+    window.agar.skinF = function(cell, old) {
+        if (old) return old;
+        if (cell.isVirus) return image;
+        return null;
+    }
