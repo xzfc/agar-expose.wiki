@@ -14,35 +14,35 @@ Eg, `window.agar.myCells` is an array described below.
 * `top` is
   an array that contains current leaderboard. Each array item is an object with `id` and `name` keys.
 * `topTeams` is
-  an array represents pie chart of team mode leaderboard.
+  an array that represents the pie chart of team mode leaderboard.
 * `ws` is
-  an URI of current connected agar server.
+  a URI of the current agar server.
   Example value is `"ws://37.187.163.130:1506"`.
 * `dimensions` is
   an array of four elements that represents game field dimensions.
-  Layout are `[minX, minY, maxX, maxY]`.
+  Layout: `[minX, minY, maxX, maxY]`.
 * `region` is
-  an string that represents current region and game mode.
-  It may lie to you if player has connected not using original game UI.
+  a string that represents the current region and game mode.
+  It might lie to you if a player didn't connect using original game UI.
   Example value is `"EU-London:experimental"`.
 * `dommousescroll` is
-  an Firefox specific event listener that binds by original client on `"DOMMouseScroll"`.
+  a Firefox-specific event listener that is bound by original client on `"DOMMouseScroll"`.
   Use case: call `document.removeEventListener()` on it.
-* `rawViewport` is an object with keys `x`, `y` and `scale`. Means that `allCells` contains all cells that intersects with rectangle `x ± 1024/scale` by X and `y ± 600/scale` by Y.
+* `rawViewport` is an object with keys `x`, `y` and `scale`. `allCells` contains all cells within the rectangle `x ± 1024/scale` by X and `y ± 600/scale` by Y.
 * `aliveCellsList` is
   an array of Cell objects.
 * `eatenCellsList` is
   an array of Cell objects.
 * `drawScale` is
-  an numeric value represents the real pixel/game unit ratio.
+  a numeric value that represents the real pixel/game unit ratio.
 
 ## Read-write variables
 
 | Name | Type | Default value | Description |
 |---|---|---|---|
-| `scale` | `Number` | `1` | Zoom factor, controlled by user using mouse wheel. |
-| `minScale` | `Number` | `1` | Set less than `1` to allow user zoom out further. |
-| `showStartupBg` | `Boolean` | `true` | Set to `false` to disable drawing startup background. |
+| `scale` | `Number` | `1` | Zoom factor, controlled with the mouse wheel by the user. |
+| `minScale` | `Number` | `1` | Set less than `1` to allow the user to zoom out further. |
+| `showStartupBg` | `Boolean` | `true` | Set to `false` to disable the drawing of startup background. |
 | `disableRendering` | `Boolean` | `false` | Set to `true` to disable game rendering to save a lot of CPU cycles. |
 | `drawGrid` | `Boolean` | `true` | Set to `false` to disable grid drawing to save CPU cycles. |
 
@@ -50,7 +50,7 @@ Eg, `window.agar.myCells` is an array described below.
 
 Field members added by Expose:
 * `isVirus` is
-  an self-descriptive boolean value.
+  a self-descriptive boolean value.
 
 Original field members:
 * `x`
@@ -59,7 +59,7 @@ Original field members:
 * `name`
 * `color`
 * `size`
-* And many other. Some of them have readable and persistent among game updates names, some does not.
+* And many others. Some names are readable and remain unchanged, some are altered from update to update.
 
 ## Hooks
 
@@ -95,7 +95,7 @@ Return value is string.
 
 ### cellMassText
 
-Used to replace cell mass text that is drawed under the cell name.
+Used to replace cell mass text that is drawn under the cell name.
 
 Input arguments:
 * `cell` is an Cell object.
@@ -119,17 +119,17 @@ Used to replace cell skin.
 
 Input arguments:
 * `cell` is an Cell object.
-* `old_skin`. If cell already have a skin, then `old_skin` is an image object, otherwise `old_skin` is `null`.
+* `old_skin`. If a cell already has a skin, then `old_skin` is an image object, otherwise `old_skin` is `null`.
 
 Return value:
 * `null`
 * An `Image` object. May have a `big` boolean property.
 
-`window.agar.skinF` is same thing remained for backward compatibility.
+`window.agar.skinF` is same thing kept for backward compatibility.
 
 ### drawCellMass
 
-Used to enable or disable drawing cell mass.
+Used to enable or disable drawing of cell mass.
 
 Input arguments:
 * `cell` is an Cell object.
@@ -139,7 +139,7 @@ Return value is boolean.
 
 ### skipCellDraw
 
-Used to disable or cell drawing.
+Used to disable cell drawing.
 
 Input arguments:
 * `cell` is an Cell object.
@@ -150,7 +150,7 @@ Return value:
 
 ## Examples
 
-### Add kawaii face to viruses
+### Add a kawaii face to viruses
 
 ![Example screenshot](https://i.imgur.com/Bh3MkhA.png)
 
