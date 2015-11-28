@@ -1,12 +1,11 @@
 # API
 
-All exposed variables are nested in `window.agar` object.
+Exposed variables are nested in `window.agar` object.
 Eg, `window.agar.myCells` is an array described below.
-All variables supposed to be read only unless otherwise noted.
 
-## `window.agar` members
+## Read-only variables
 
-* `allCells` is
+* `allCells` is 
   an object that contains all visible cells.
   Keys are cell IDs, and values are cell objects (see «Cell object members» below).
 * `myCells` is
@@ -30,15 +29,28 @@ All variables supposed to be read only unless otherwise noted.
   an Firefox specific event listener that binds by original client on `"DOMMouseScroll"`.
   Use case: call `document.removeEventListener()` on it.
 * `rawViewport` is an object with keys `x`, `y` and `scale`. Means that `allCells` contains all cells that intersects with rectangle `x ± 1024/scale` by X and `y ± 600/scale` by Y.
-* `skinF` — see «skinF» section below.
-* `scale` is read-write numeric value.
-* `minScale` is an writeable numeric value. Default value is `1`. Set less than `1` to allow zoom out further.
+* `aliveCellsList` is
+  an array of Cell objects.
+* `eatenCellsList` is
+  an array of Cell objects.
+* `drawScale` is
+  an numeric value represents the real pixel/game unit ratio.
+
+## Read-write variables
+
+| Name | Type | Default value | Description |
+|---|---|---|---|
+| `scale` | `Number` | `1` | Zoom factor, controlled by user using mouse wheel. |
+| `minScale` | `Number` | `1` | Set less than `1` to allow user zoom out further. |
+| `showStartupBg` | `Boolean` | `true` | Set to `false` to disable drawing startup background. |
+| `disableRendering` | `Boolean` | `false` | Set to `true` to disable game rendering to save a lot of CPU cycles. |
+| `drawGrid` | `Boolean` | `true` | Set to `false` to disable grid drawing to save CPU cycles. |
 
 ## Cell object members
 
 Field members added by Expose:
-* `isVirus`
-  is self-descriptive boolean.
+* `isVirus` is
+  an self-descriptive boolean value.
 
 Original field members:
 * `x`
@@ -49,24 +61,104 @@ Original field members:
 * `size`
 * And many other. Some of them have readable and persistent among game updates names, some does not.
 
-## skinF
+## Hooks
 
-`agar.skinF` (skin function) is writeable skin function hook.
-If it is not undefined, then it is called on each cell draw with two parameters: `cell`, and `old`.
-If cell have default skin, then `old` is an image object, otherwise `old` is `null`.
+Hooks are nested in `window.agar.hooks` object.
 
-Return value should be either `Image` or `null`.
-Return value may have an `big` boolean property.
+### beforeTransform
 
-### Example: add kawaii face to viruses
+### beforeDraw
+
+### drawScore
+
+## Cell hooks
+
+Cell hooks are nested in `window.agar.hooks` object.
+Theese are called when rendering each cell.
+
+### afterCellStroke
+
+Input arguments:
+* `cell` is an Cell object.
+
+Return value is ignored.
+
+### cellColor
+
+Used to replace cell color.
+
+Input arguments:
+* `cell` is an Cell object.
+* `old_color` is string value.
+
+Return value is string.
+
+### cellMassText
+
+Used to replace cell mass text that is drawed under the cell name.
+
+Input arguments:
+* `cell` is an Cell object.
+* `old_text` is string value.
+
+Return value is string.
+
+### cellMassTextScale
+
+Used to make cell mass text bigger or smaller.
+
+Input arguments:
+* `cell` is an Cell object.
+* `old_scale` is numeric value.
+
+Return value is numeric value.
+
+### cellSkin
+
+Used to replace cell skin.
+
+Input arguments:
+* `cell` is an Cell object.
+* `old_skin`. If cell already have a skin, then `old_skin` is an image object, otherwise `old_skin` is `null`.
+
+Return value:
+* `null`
+* An `Image` object. May have a `big` boolean property.
+
+`window.agar.skinF` is same thing remained for backward compatibility.
+
+### drawCellMass
+
+Used to enable or disable drawing cell mass.
+
+Input arguments:
+* `cell` is an Cell object.
+* `old_draw` is boolean value.
+
+Return value is boolean.
+
+### skipCellDraw
+
+Used to disable or cell drawing.
+
+Input arguments:
+* `cell` is an Cell object.
+
+Return value:
+* `true` to disable cell drawing.
+* `false`
+
+## Examples
+
+### Add kawaii face to viruses
 
 ![Example screenshot](https://i.imgur.com/Bh3MkhA.png)
 
     image = new Image();
     image.crossOrigin = 'anonymous';
     image.src = 'http://i.imgur.com/V8EOXwT.png';
-    window.agar.skinF = function(cell, old) {
-        if (old) return old;
+    window.agar.hooks.cellSkin = function(cell, old_skin) {
+        if (old_skin) return old_skin;
         if (cell.isVirus) return image;
         return null;
     }
