@@ -132,7 +132,7 @@ Return value:
 Used to enable or disable drawing of cell mass.
 
 Input arguments:
-* `cell` is an Cell object.
+* `cell` is a Cell object.
 * `old_draw` is boolean value.
 
 Return value is boolean.
