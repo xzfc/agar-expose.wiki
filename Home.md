@@ -74,12 +74,12 @@ Hooks are nested in `window.agar.hooks` object.
 ## Cell hooks
 
 Cell hooks are nested in `window.agar.hooks` object.
-Theese are called when rendering each cell.
+These are called when rendering each cell.
 
 ### afterCellStroke
 
 Input arguments:
-* `cell` is an Cell object.
+* `cell` is a Cell object.
 
 Return value is ignored.
 
@@ -88,7 +88,7 @@ Return value is ignored.
 Used to replace cell color.
 
 Input arguments:
-* `cell` is an Cell object.
+* `cell` is a Cell object.
 * `old_color` is string value.
 
 Return value is string.
@@ -98,7 +98,7 @@ Return value is string.
 Used to replace cell mass text that is drawn under the cell name.
 
 Input arguments:
-* `cell` is an Cell object.
+* `cell` is a Cell object.
 * `old_text` is string value.
 
 Return value is string.
@@ -108,7 +108,7 @@ Return value is string.
 Used to make cell mass text bigger or smaller.
 
 Input arguments:
-* `cell` is an Cell object.
+* `cell` is a Cell object.
 * `old_scale` is numeric value.
 
 Return value is numeric value.
@@ -118,7 +118,7 @@ Return value is numeric value.
 Used to replace cell skin.
 
 Input arguments:
-* `cell` is an Cell object.
+* `cell` is a Cell object.
 * `old_skin`. If a cell already has a skin, then `old_skin` is an image object, otherwise `old_skin` is `null`.
 
 Return value:
