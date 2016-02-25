@@ -19,7 +19,7 @@ Eg, `window.agar.myCells` is an array described below.
   a URI of the current agar server.
   Example value is `"ws://37.187.163.130:1506"`.
 * `dimensions` is
-  an array of four elements that represents a rectangle centered around the player's position. The coordinates do no extend past the edge of the playing field.
+  an array of four elements that represents a rectangle centered around the player's position. The coordinates do not extend past the edge of the playing field.
   Layout: `[minX, minY, maxX, maxY]`.
 * `region` is
   a string that represents the current region and game mode.
