@@ -71,6 +71,14 @@ Hooks are nested in `window.agar.hooks` object.
 
 ### drawScore
 
+### dimensionsUpdated
+
+Called when opcode 64 is received.
+
+Input arguments:
+* `minX`, `minY`, `maxX`, `maxY` -- same as in `window.agar.dimensions`.
+
+Return value is ignored.
 ## Cell hooks
 
 Cell hooks are nested in `window.agar.hooks` object.
