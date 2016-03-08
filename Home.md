@@ -130,8 +130,8 @@ Input arguments:
 * `old_skin`. If a cell already has a skin, then `old_skin` is an image object, otherwise `old_skin` is `null`.
 
 Return value:
-* `null`
-* An `Image` object. May have a `big` boolean property.
+* `null`.
+* An `Image` object.
 
 `window.agar.skinF` is same thing kept for backward compatibility.
 
