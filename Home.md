@@ -71,6 +71,12 @@ Hooks are nested in `window.agar.hooks` object.
 
 ### drawScore
 
+### updateLeaderboard
+
+Called when opcode 49 (FFA leaderboard update) is received.
+
+Return value: if `true` then leaderboard is not drawn. Useful for replacing vanilla leaderboard UI with your own.
+
 ### dimensionsUpdated
 
 Called when opcode 64 is received.
